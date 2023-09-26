@@ -623,6 +623,13 @@ if [ -n "${ANDROID_PRODUCT_OUT}" ] && [ -n "${ANDROID_BUILD_TOP}" ]; then
   fi
 
   ################################################################################
+  echo
+  echo "  Copy UAPI headers for Android Old kernel obj"
+  ANDROID_OLD_KERNEL_USR_INC="${ANDROID_PRODUCT_OUT}/obj/KERNEL_OBJ/usr/include"
+  mkdir -p ${ANDROID_OLD_KERNEL_USR_INC}
+  cp -rf ${ANDROID_KERNEL_OUT}/kernel-headers/* ${ANDROID_OLD_KERNEL_USR_INC}/
+  
+  ################################################################################
   if [ "${RECOMPILE_DTBO}" == "1" ]; then
     echo
     echo "  Compiling vendor devicetree overlays"
