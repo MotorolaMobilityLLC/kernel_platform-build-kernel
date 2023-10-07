@@ -91,6 +91,8 @@
 
 set -e
 
+export PATH=/usr/bin:${PATH}
+
 # rel_path <to> <from>
 # Generate relative directory path to reach directory <to> from <from>
 function rel_path() {
