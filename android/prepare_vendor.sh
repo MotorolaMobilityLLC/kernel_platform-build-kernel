@@ -528,9 +528,12 @@ if [ -n "${ANDROID_PRODUCT_OUT}" ] && [ -n "${ANDROID_BUILD_TOP}" ]; then
   echo "  cleaning up kernel_platform tree for Android"
 
   set -x
+  # only do delete operation in Qcom BL mode
+  if [ ! -e ${ROOT_DIR}/bootable/bootloader/edk2/MbmPkg ]; then
   find ${ROOT_DIR} \( -name Android.mk -o -name Android.bp \) \
       -a -not -path ${ROOT_DIR}/common/Android.bp -a -not -path ${ROOT_DIR}/msm-kernel/Android.bp \
       -delete
+  fi
   set +x
 
   ################################################################################
