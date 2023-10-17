@@ -304,10 +304,6 @@ if [ ! -e "${ANDROID_KP_OUT_DIR}/dist/${DIST_ABL_IMAGE}" ] && \
   RECOMPILE_ABL=1
 fi
 
-if [ "${SKIP_COMPILE_ABL}" == "true" ];then
-  COPY_ABL_NEEDED=0
-fi
-
 if [ "${RECOMPILE_ABL}" == "1" -o "${COPY_ABL_NEEDED}" == "1" ]; then
   rm -rf ${ANDROID_ABL_OUT_DIR}/abl-${TARGET_BUILD_VARIANT}
 fi
