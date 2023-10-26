@@ -34,8 +34,8 @@ function add_moto_defconfig_fragments()
 			apply_fragment ${LOCAL_KERNEL_DIR}/arch/${LOCAL_ARCH}/configs/vendor/ext_config/factory-${LOCAL_MSM_ARCH}-${TARGET_PRODUCT_NAME}.config
 		fi
 
-		if [ "${LOCAL_BOARD_KERNEL_VARIANT}" = gki ]; then
-			apply_defconfig_fragment ${KERNEL_DIR}/arch/${ARCH}/configs/vendor/ext_config/moto-${MSM_ARCH}-gki.config
+		if [ "${LOCAL_BOARD_KERNEL_VARIANT}" == gki ]; then
+			apply_fragment ${LOCAL_KERNEL_DIR}/arch/${LOCAL_ARCH}/configs/vendor/ext_config/moto-${LOCAL_MSM_ARCH}-gki.config
 			return
 		fi
 		apply_fragment ${LOCAL_KERNEL_DIR}/arch/${LOCAL_ARCH}/configs/vendor/ext_config/debug-${LOCAL_MSM_ARCH}.config
