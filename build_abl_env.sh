@@ -48,6 +48,7 @@ function generate_moto_product_info()
 	echo "# this is auto generated moto kernel product config" > $out_file
 	mmi_abl_config_env="TARGET_PRODUCT_NAME=${TARGET_PRODUCT_NAME}"
 	mmi_abl_config_env=${mmi_abl_config_env}" TARGET_PRODUCT_TYPE=${TARGET_PRODUCT_TYPE}"
+	mmi_abl_config_env=${mmi_abl_config_env}" TARGET_PRODUCT=${LOCAL_TARGET_PRODUCT}"
 	mmi_abl_config_env=${mmi_abl_config_env}" BUILD_ID=${LOCAL_BUILD_ID}"
 	mmi_abl_config_env=${mmi_abl_config_env}" BUILD_NUMBER=${LOCAL_BUILD_NUMBER}"
 	mmi_abl_config_env=${mmi_abl_config_env}" GIT_SHA=${GIT_SHA}"
