@@ -247,7 +247,7 @@ if [ ! -e "${ANDROID_ABL_OUT_DIR}/abl-${TARGET_BUILD_VARIANT}/unsigned_abl.elf" 
 fi
 
 if [ ! -e "${ANDROID_KP_OUT_DIR}/dist/unsigned_abl_${TARGET_BUILD_VARIANT}.elf" ] && \
-   [ "${COPY_ABL_NEEDED}" == "1" ]; then
+   [ "${COPY_ABL_NEEDED}" == "1" ] && [ "${SKIP_COMPILE_ABL}" != "1" ]; then
   RECOMPILE_ABL=1
 fi
 
