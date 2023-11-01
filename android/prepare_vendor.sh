@@ -298,7 +298,7 @@ fi
 
 if [ "${RECOMPILE_ABL}" != "0" ] && \
    [ ! -e "${ANDROID_KP_OUT_DIR}/dist/unsigned_abl_${TARGET_BUILD_VARIANT}.elf" ] && \
-   [ "${COPY_ABL_NEEDED}" == "1" ]; then
+   [ "${COPY_ABL_NEEDED}" == "1" ] && [ "${SKIP_COMPILE_ABL}" != "1" ]; then
   RECOMPILE_ABL=1
 fi
 
