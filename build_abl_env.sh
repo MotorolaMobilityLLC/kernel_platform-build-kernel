@@ -6,6 +6,8 @@ LOCAL_EDK2_DIR=kernel_platform/bootable/bootloader/edk2
 LOCAL_TARGET_PRODUCT=$1
 LOCAL_BUILD_ID=$2
 LOCAL_BUILD_NUMBER=$3
+LOCAL_BOARD_QCOM_CHIPSET=$4
+LOCAL_MAKE_FACT=$5
 
 TARGET_PRODUCT_NAME=${LOCAL_TARGET_PRODUCT%%_*}
 TARGET_PRODUCT_TYPE=${LOCAL_TARGET_PRODUCT#*_}
@@ -52,6 +54,8 @@ function generate_moto_product_info()
 	mmi_abl_config_env=${mmi_abl_config_env}" BUILD_ID=${LOCAL_BUILD_ID}"
 	mmi_abl_config_env=${mmi_abl_config_env}" BUILD_NUMBER=${LOCAL_BUILD_NUMBER}"
 	mmi_abl_config_env=${mmi_abl_config_env}" GIT_SHA=${GIT_SHA}"
+	mmi_abl_config_env=${mmi_abl_config_env}" BOARD_QCOM_CHIPSET=${LOCAL_BOARD_QCOM_CHIPSET}"
+	mmi_abl_config_env=${mmi_abl_config_env}" MAKE_FACT=${LOCAL_MAKE_FACT}"
 	echo "extra_mmi_build_config_env=\"$mmi_abl_config_env\"" >> $out_file
 
 	update_file_if_changed $target_config $out_file
