@@ -491,6 +491,18 @@ if [ -n "${ANDROID_PRODUCT_OUT}" ] && [ -n "${ANDROID_BUILD_TOP}" ]; then
 
   ################################################################################
   echo
+  echo "  Motorola: recording and deploying kernel protection mappings"
+  (
+    cd ${ROOT_DIR}
+    set -x
+    /usr/bin/python3 ./build/kernel/build_kern_prot_map.py \
+        ${ANDROID_KERNEL_OUT}/System.map \
+        ${ANDROID_PRODUCT_OUT}/kern_prot.map || exit 64
+    set +x
+  )
+
+  ################################################################################
+  echo
   echo "  Copy UAPI headers for Android Old kernel obj"
   ANDROID_OLD_KERNEL_USR_INC="${ANDROID_PRODUCT_OUT}/obj/KERNEL_OBJ/usr/include"
   mkdir -p ${ANDROID_OLD_KERNEL_USR_INC}
