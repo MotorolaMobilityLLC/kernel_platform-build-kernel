@@ -24,18 +24,18 @@ function apply_fragment() {
 
 function add_moto_defconfig_fragments()
 {
-	if [[ "${LOCAL_BOARD_KERNEL_VARIANT}" =~ ^(gki|consolidate)$ ]]; then
+	if [[ "${LOCAL_BOARD_KERNEL_VARIANT}" =~ ^(perf|consolidate)$ ]]; then
 		apply_fragment ${LOCAL_KERNEL_DIR}/arch/${LOCAL_ARCH}/configs/vendor/ext_config/moto-${LOCAL_MSM_ARCH}.config
 		apply_fragment ${LOCAL_KERNEL_DIR}/arch/${LOCAL_ARCH}/configs/vendor/ext_config/moto-${LOCAL_MSM_ARCH}-${TARGET_PRODUCT_NAME}.config
 
-		# factory config takes effect in both gki and consolidate varaints
+		# factory config takes effect in both perf and consolidate varaints
 		if [ "$TARGET_PRODUCT_TYPE" == "factory" ]; then
 			apply_fragment ${LOCAL_KERNEL_DIR}/arch/${LOCAL_ARCH}/configs/vendor/ext_config/factory-${LOCAL_MSM_ARCH}.config
 			apply_fragment ${LOCAL_KERNEL_DIR}/arch/${LOCAL_ARCH}/configs/vendor/ext_config/factory-${LOCAL_MSM_ARCH}-${TARGET_PRODUCT_NAME}.config
 		fi
 
-		if [ "${LOCAL_BOARD_KERNEL_VARIANT}" == gki ]; then
-			apply_fragment ${LOCAL_KERNEL_DIR}/arch/${LOCAL_ARCH}/configs/vendor/ext_config/moto-${LOCAL_MSM_ARCH}-gki.config
+		if [ "${LOCAL_BOARD_KERNEL_VARIANT}" == perf ]; then
+			apply_fragment ${LOCAL_KERNEL_DIR}/arch/${LOCAL_ARCH}/configs/vendor/ext_config/moto-${LOCAL_MSM_ARCH}-perf.config
 			return
 		fi
 		apply_fragment ${LOCAL_KERNEL_DIR}/arch/${LOCAL_ARCH}/configs/vendor/ext_config/debug-${LOCAL_MSM_ARCH}.config
