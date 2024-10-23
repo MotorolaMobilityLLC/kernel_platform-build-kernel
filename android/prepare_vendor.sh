@@ -495,8 +495,25 @@ if [ -n "${ANDROID_PRODUCT_OUT}" ] && [ -n "${ANDROID_BUILD_TOP}" ]; then
   (
     cd ${ROOT_DIR}
     set -x
+    KERN_PROT_SYSTEM_MAP=${ANDROID_KERNEL_OUT}/System.map
+    if [ ! -f ../${KERNEL_PREBUILT_VMLINUX} ] && [ x"$KERNEL_VARIANT" == x"perf" ]; then
+        echo "  Error: kernel protection could not find ../${KERNEL_PREBUILT_VMLINUX}"
+        echo "  please provide a vmlinux from which runtime vaddr mappings are chosen"
+        exit 1
+    fi
+    if [ x"$KERNEL_VARIANT" == x"perf" ]; then
+        KERN_PROT_PATH=${ANDROID_PRODUCT_OUT}/kern_prot_info/
+        if [ -d ${KERN_PROT_PATH} ];then
+            rm -rf ${KERN_PROT_PATH}
+        fi
+        mkdir -p ${KERN_PROT_PATH}
+        KERN_PROT_SYSTEM_MAP=${KERN_PROT_PATH}/System.map
+        KERN_PROT_VMLINUX=${KERN_PROT_PATH}/vmlinux
+        gzip -d ../${KERNEL_PREBUILT_VMLINUX} -c > ${KERN_PROT_VMLINUX}
+        env NM=/usr/bin/nm ./msm-kernel/scripts/mksysmap ${KERN_PROT_VMLINUX} ${KERN_PROT_SYSTEM_MAP}
+    fi
     /usr/bin/python3 ./build/kernel/build_kern_prot_map.py \
-        ${ANDROID_KERNEL_OUT}/System.map \
+        ${KERN_PROT_SYSTEM_MAP} \
         ${ANDROID_PRODUCT_OUT}/kern_prot.map || exit 64
     set +x
   )
