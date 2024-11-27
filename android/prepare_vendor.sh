@@ -496,12 +496,8 @@ if [ -n "${ANDROID_PRODUCT_OUT}" ] && [ -n "${ANDROID_BUILD_TOP}" ]; then
     cd ${ROOT_DIR}
     set -x
     KERN_PROT_SYSTEM_MAP=${ANDROID_KERNEL_OUT}/System.map
-    if [ ! -f ../${KERNEL_PREBUILT_VMLINUX} ] && [ x"$KERNEL_VARIANT" == x"perf" ]; then
-        echo "  Error: kernel protection could not find ../${KERNEL_PREBUILT_VMLINUX}"
-        echo "  please provide a vmlinux from which runtime vaddr mappings are chosen"
-        exit 1
-    fi
-    if [ x"$KERNEL_VARIANT" == x"perf" ]; then
+    KERN_PROT_GKI_VMLINUX_FILE=../${KERNEL_PREBUILT_VMLINUX}
+    if [ x"$KERNEL_VARIANT" == x"perf" ] && [ -f ${KERN_PROT_GKI_VMLINUX_FILE} ]; then
         KERN_PROT_PATH=${ANDROID_PRODUCT_OUT}/kern_prot_info/
         if [ -d ${KERN_PROT_PATH} ];then
             rm -rf ${KERN_PROT_PATH}
