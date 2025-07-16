@@ -96,3 +96,6 @@ add_moto_defconfig_fragments  consolidate
 echo "MOTO_TARGET_DEFCONFIG_CONSOLIDATE=${MOTO_TARGET_DEFCONFIG_CONSOLIDATE} MOTO_DEFCONFIG_FRAGMENTS=${MOTO_DEFCONFIG_FRAGMENTS}"
 generate_moto_defconfig consolidate ${MOTO_TARGET_DEFCONFIG_CONSOLIDATE} ${MOTO_DEFCONFIG_FRAGMENTS}
 
+TOPDIR=`pwd`
+cd kernel_platform && ln -fs ../motorola
+cd ${TOPDIR}
