@@ -19,7 +19,9 @@ MOTO_TARGET_PRODUCT_BZL=${LOCAL_EDK2_DIR}/mmi_abl_env.bzl
 
 echo "moto product : LOCAL_TARGET_PRODUCT=$LOCAL_TARGET_PRODUCT TARGET_PRODUCT_NAME=$TARGET_PRODUCT_NAME TARGET_PRODUCT_TYPE=$TARGET_PRODUCT_TYPE GIT_SHA=$GIT_SHA"
 
-
+HAB_SIGN_CONFIG_FILE=motorola/security/certs/hab_support/products/$TARGET_PRODUCT_NAME/DEFAULT_HAB_SIGN_INFO.txt
+LOCAL_USE_4096_AVB_KEY=$(grep HAB_USING_AVB_4096 $HAB_SIGN_CONFIG_FILE | awk '{print $2}')
+echo "AVB: using 4096 key for verified = $LOCAL_USE_4096_AVB_KEY"
 
 # when target file is not same with tmp file, update target file
 # arg1: target file
@@ -56,6 +58,7 @@ function generate_moto_product_info()
 	mmi_abl_config_env=${mmi_abl_config_env}" GIT_SHA=${GIT_SHA}"
 	mmi_abl_config_env=${mmi_abl_config_env}" BOARD_QCOM_CHIPSET=${LOCAL_BOARD_QCOM_CHIPSET}"
 	mmi_abl_config_env=${mmi_abl_config_env}" MAKE_FACT=${LOCAL_MAKE_FACT}"
+	mmi_abl_config_env=${mmi_abl_config_env}" USE_4096_AVB_KEY=${LOCAL_USE_4096_AVB_KEY}"
 	echo "extra_mmi_build_config_env=\"$mmi_abl_config_env\"" >> $out_file
 
 	update_file_if_changed $target_config $out_file
